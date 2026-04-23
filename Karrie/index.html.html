@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Karrie and Jakey?!</title>
+        
+            <style>
+                body {
+                    background-image: url("paper.png");
+                    background-size: cover;
+                    margin: 0;
+                    height: 100vh;
+                    padding: 20px;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                }
+                .scene {
+                    position: relative;
+                    width: 790px;
+                    height: 450px;
+                    cursor: pointer;
+                }
+                .envelope {
+                    position: absolute;
+                    width: 100%;
+                    height: 100%;
+                    background: linear-gradient(
+                        160deg,
+                        rgb(230, 215, 255),
+                        rgb(200, 180, 240)
+                    );
+                    border-radius: 12px;
+                    border: 2px solid rgba(160, 130, 220, 0.4);
+
+                    overflow: hidden;
+
+                    transition: opacity 1.2s ease, transform 1.2s ease;
+                    cursor: pointer;
+                }
+
+	            .envelope::before {
+                      content: "";
+                    position: absolute;
+                    inset: 0;
+
+                    height: 60%;
+
+                    background: linear-gradient(
+                        160deg,
+                        rgb(255, 250, 255),
+                        rgb(220, 200, 255),
+                        rgb(185, 160, 235)
+                    );
+
+                    clip-path: polygon(0 0, 100% 0, 50% 100%);
+
+                    z-index: 2;
+
+                    border-bottom: 2px solid rgba(120, 90, 180, 0.35);
+                    box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+                    }
+
+                .letter {
+                    position: absolute;
+                    width: 90%;
+                    height: 80%;
+                    left: 5%;
+                    top: 10%;
+                    background: white;
+                    border-radius: 10px;
+
+                    opacity: 0;
+                    transform: scale(0.9);
+                    transition: opacity 1s ease, transform 1s ease;
+
+                    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+                    padding: 15px;
+                    box-sizing: border-box;
+                    pointer-events: none;
+                }
+                .letter p {
+                    margin-bottom: 120px;
+                }
+                .letter2,
+                .letter3 {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 1s ease, transform 1s ease;
+    pointer-events: none;
+}
+
+/* when active */
+.scene.show-second .letter1,
+.scene.show-second .letter3 {
+    opacity: 0;
+    transform: scale(0.9);
+    pointer-events: none;
+}
+
+.scene.show-second .letter2 {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+.scene.show-third .envelope {
+    opacity: 0;
+    transform: scale(1.05);
+    pointer-events: none;
+}
+
+.scene.show-third .letter1,
+.scene.show-third .letter2 {
+    opacity: 0;
+    transform: scale(0.9);
+    pointer-events: none;
+}
+
+.scene.show-third .letter3 {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+/* button image */
+.button-row {
+    position: absolute;
+    bottom: 7px;
+    right: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 10;
+}
+
+.switch-btn {
+    width: 80px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.click-text {
+    color: hsl(300, 68%, 40%);
+    font-weight: 700;
+    font-size: 0.95em;
+    letter-spacing: 0.02em;
+}
+
+.letter-gif {
+    width: 80px;
+    height: 80px;
+    margin: 10px auto 0;
+    display: block;
+}
+
+.switch-btn:hover {
+    transform: scale(1.1);
+}
+.scene.show-first .envelope {
+    opacity: 0;
+    transform: scale(1.05);
+    pointer-events: none;
+}
+
+.scene.show-first .letter1 {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+.scene.show-first .letter2 {
+    opacity: 0;
+    transform: scale(0.9);
+    pointer-events: none;
+}
+
+.scene.show-second .envelope {
+    opacity: 0;
+    transform: scale(1.05);
+    pointer-events: none;
+}
+
+.scene.show-second .letter {
+    opacity: 0;
+    transform: scale(0.9);
+}
+
+.scene.show-second .letter2 {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}   
+            </style>
+    </head>
+
+<body>
+    <div class="scene">
+        <div class="envelope" onclick="showFirstLetter()"></div>
+            <div class="letter letter1">
+                <h2 style="color: hsl(300, 68%, 40%); margin-top: 0;">Happy Monthsary, baby! ;)</h2>
+                <p style="color: hsl(300, 68%, 30%); font-size: 1.1em; line-height: 1.5;">
+                <i>Hey honey, I know this isnt much.. but I really wanted to make you something special for our monthsary.. I know I cant give you the world, but I hope this little letter can show you how much I care about you and how much you mean to me.
+               </i>
+                </p>
+                <div class="button-row">
+                    <img src="button.png" class="switch-btn" onclick="showSecondLetter()">
+                    <span class="click-text">Click me!!</span>
+                </div>
+            </div>
+
+             <div class="letter letter2">
+                <h2 style="color: hsl(300, 68%, 40%); margin-top: 0;">
+                   <I>I love you my future Wifey;)</I> 
+                </h2>
+                <p style="color: hsl(300, 68%, 30%); font-size: 1.1em; line-height: 1.5em;">
+                 <i> If you're wondering why I made a letter for you digitally, it's because I wanted to make something that you can keep forever and look back on whenever you want. And pretty much because I keep messing up the writing:P <br><br>
+                    and YES this is the reason why I didn't want you to see the letter I had in my dms, I wanted to surprise you with this instead:) <br><br>
+                    I really didn't know what to write in this letter, even though we fight, I wanna tell you that no matter what happens after, no matter what words I might say, I will always care for you til the end of time, and I hope you know that.</i>
+                </p>
+                <div class="button-row">
+                    <img src="button.png" class="switch-btn" onclick="showThirdLetter()">
+                    <span class="click-text">Click me!!</span>
+                </div>
+            </div>
+
+            <div class="letter letter3">
+                <h2 style="color: hsl(300, 68%, 40%); margin-top: 0;">
+                    <i>Basta yon, Gets mo na yon.</i>
+                </h2>
+                <p style="color: hsl(300, 68%, 30%); font-size: 1.1em; line-height: 1.5em;">
+                    <i>Even though we have our ups and downs, I really love you. You mean the world to me, even if im as simple as this, even if I cant give you every part of me. I want you to know, out of all the people in the world, I want my future to be with you. Only You.</i>
+                </p>
+                <img src="Hug.gif" class="letter-gif" alt="heart gif">
+            </div>
+
+</div>
+
+<script>
+function showFirstLetter() {
+    document.querySelector(".scene").classList.remove("show-second", "show-third");
+    document.querySelector(".scene").classList.add("show-first");
+}
+
+function showSecondLetter() {
+    document.querySelector(".scene").classList.remove("show-first", "show-third");
+    document.querySelector(".scene").classList.add("show-second");
+}
+
+function showThirdLetter() {
+    document.querySelector(".scene").classList.remove("show-first", "show-second");
+    document.querySelector(".scene").classList.add("show-third");
+}
+</script>
+</body>
+</html>
